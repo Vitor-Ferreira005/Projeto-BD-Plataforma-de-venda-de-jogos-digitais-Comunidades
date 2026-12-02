@@ -115,11 +115,16 @@ CREATE TABLE Conquistas (
 
 CREATE TABLE Conjunto (
     id SERIAL PRIMARY KEY,
-    nick_id INT,
-    item_id INT,
-    preco FLOAT,
-    desconto INT,
-    FOREIGN KEY (item_id) REFERENCES Item(id),
-    FOREIGN KEY (nick_id) REFERENCES Jogador(id)
+    nome VARCHAR(100) NOT NULL,
+    preco NUMERIC(10,2) NOT NULL,
+    desconto INT DEFAULT 0
+);
+
+CREATE TABLE ItemConjunto (
+    conjunto_id INT,
+    jogo_id INT,
+    PRIMARY KEY (conjunto_id, jogo_id),
+    FOREIGN KEY (conjunto_id) REFERENCES Conjunto(id),
+    FOREIGN KEY (jogo_id) REFERENCES Jogo(item_id)
 );
 
