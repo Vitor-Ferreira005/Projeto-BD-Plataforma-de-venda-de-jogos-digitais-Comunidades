@@ -231,15 +231,20 @@ VALUES
 -- ======================================
 -- CONJUNTO
 -- ======================================
-INSERT INTO Conjunto (nick_id,item_id,preco,desconto)
+INSERT INTO Conjunto
+(nome, preco, desconto)
 VALUES
-(1,1,0,0),
-(2,2,199.90,20),
-(3,3,269.90,10),
-(4,4,49.90,50),
-(5,5,23.97,70),
-(6,6,25.98,80),
-(7,7,139.90,30),
-(8,8,172.42,25),
-(9,9,297.41,15),
-(10,10,119.94,40);
+('Pacote RPG Essentials', 199.90, 30),
+('Pacote Rockstar Collection', 149.90, 40),
+('Pacote Ultimate Gaming', 399.90, 25);
+
+INSERT INTO ItemConjunto
+(conjunto_id, jogo_id)
+VALUES
+(1, 5),
+(1, 6),
+(1, 8),
+(2, 4),
+(3, 3),
+(3, 7),
+(3, 9);
